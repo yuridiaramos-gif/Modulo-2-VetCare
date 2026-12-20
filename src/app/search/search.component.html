@@ -1,0 +1,56 @@
+<ActionBar title="VetCare - Pacientes"></ActionBar>
+
+<GridLayout rows="auto, *" class="p-10">
+  <StackLayout row="0" class="m-b-10">
+    <TextField
+      hint="Buscar mascota por nombre o especie (mín. 4 letras)..."
+      [(ngModel)]="textoBusqueda"
+      #busquedaCtrl="ngModel"
+      [appMinLengthCustom]="4"
+      class="p-10"
+      style="border-width: 1; border-color: #0d9488; border-radius: 6;">
+    </TextField>
+
+    <Label
+      *ngIf="busquedaCtrl.errors?.['minLengthCustom']"
+      text="Escribe al menos 4 caracteres para realizar la búsqueda clínica."
+      style="color: #dc2626; font-size: 12; margin-top: 4;">
+    </Label>
+  </StackLayout>
+
+  <PullToRefresh row="1" (refresh)="onPullRefresh($event)">
+    <ListView [items]="mascotasFiltradas">
+      <ng-template let-item="item">
+        <FlexboxLayout
+          justifyContent="space-between"
+          alignItems="center"
+          style="padding: 12; border-bottom-width: 1; border-bottom-color: #e2e8f0;">
+
+          <FlexboxLayout
+            flexDirection="column"
+            (tap)="irADetalle(item)"
+            flexGrow="1"
+            style="margin-right: 8;">
+            <Label [text]="item.nombre" style="font-weight: bold; font-size: 17; color: #0f172a;"></Label>
+            <Label [text]="item.especie" style="color: #475569; font-size: 13;"></Label>
+            <Label [text]="'Estado: ' + item.estado" style="font-size: 12; font-weight: 600; color: #0d9488;"></Label>
+          </FlexboxLayout>
+
+          <Button
+            text="Triaje"
+            (tap)="cambiarEstado(item)"
+            style="margin-right: 6; padding: 4 10; font-size: 11; background-color: #0d9488; color: white; border-radius: 4;">
+          </Button>
+
+          <Button
+            text="🔔"
+            (doubleTap)="onGestoYAnimacion($event)"
+            (longPress)="onGestoYAnimacion($event)"
+            style="width: 40; height: 40; border-radius: 20; background-color: #ccfbf1; font-size: 14;">
+          </Button>
+
+        </FlexboxLayout>
+      </ng-template>
+    </ListView>
+  </PullToRefresh>
+</GridLayout>
