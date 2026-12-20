@@ -1,0 +1,14 @@
+{
+  "name": "vetcare-nativescript",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@angular/core": "~17.0.0",
+    "@angular/forms": "~17.0.0",
+    "@angular/router": "~17.0.0",
+    "@nativescript/angular": "~17.0.0",
+    "@nativescript/core": "~8.7.0",
+    "@nativescript-community/ui-pulltorefresh": "^2.1.0",
+    "@nativescript-community/ui-toasts": "^2.0.0"
+  }
+}
