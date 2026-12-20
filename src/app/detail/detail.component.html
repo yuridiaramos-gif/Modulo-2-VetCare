@@ -1,0 +1,17 @@
+<ActionBar title="Ficha del Paciente">
+  <NavigationButton text="Atrás" android.systemIcon="ic_menu_back" (tap)="volver()"></NavigationButton>
+</ActionBar>
+
+<StackLayout class="p-20" *ngIf="mascota">
+  <Label [text]="mascota.nombre" style="font-size: 24; font-weight: bold; color: #0d9488;"></Label>
+  <Label [text]="mascota.especie" style="font-size: 16; color: #475569; margin-top: 4;"></Label>
+
+  <StackLayout style="margin-top: 20; padding: 15; background-color: #f8fafc; border-radius: 8;">
+    <Label text="Información Médica" style="font-weight: bold; font-size: 14; color: #0f172a; margin-bottom: 8;"></Label>
+    <Label [text]="'Estado Clínico: ' + mascota.estado" style="font-size: 14; font-weight: 600; color: #0d9488;"></Label>
+    <Label [text]="'Propietario: ' + mascota.propietario" style="font-size: 14; color: #334155; margin-top: 6;"></Label>
+    <Label [text]="'Historial / Notas: ' + mascota.historial" textWrap="true" style="font-size: 13; color: #64748b; margin-top: 8;"></Label>
+  </StackLayout>
+
+  <Button text="Volver a Consultas" (tap)="volver()" style="margin-top: 24; background-color: #0d9488; color: white; border-radius: 6;"></Button>
+</StackLayout>
